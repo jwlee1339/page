@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>坡度面積法尖峰流量計算工具</title>
+    <link rel="stylesheet" href="style.css">
+    <!-- 引入 Chart.js -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <!-- 引入 Chart.js 拖曳外掛 -->
+    <script src="https://cdn.jsdelivr.net/npm/chartjs-plugin-dragdata@2.2.1/dist/chartjs-plugin-dragdata.min.js"></script>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>坡度面積法尖峰流量計算工具</h1>
+        </header>
+
+        <section class="method-info">
+            <h3>方法說明</h3>
+            <p>
+                坡度面積法 (Slope-Area Method) 是一種間接估算河川洪峰流量的標準水利工程方法。此方法主要基於曼寧公式 (Manning's Equation)，利用洪水過後遺留的洪痕（高水位標記）來推算斷面間的能量坡降，並結合河道的斷面幾何形狀與糙度係數，反算出通過該河段的尖峰流量。
+            </p>
+            <p>
+                本工具根據以下參考資料中的公式進行計算，主要適用於具有兩個或三個斷面測量資料的情況。
+            </p>
+            <h4>參考資料</h4>
+            <ul>
+                <li>U.S. Geological Survey (USGS), Techniques of Water-Resources Investigations, Book 3, Chapter A2, "Measurement of Peak Discharge by the Slope-Area Method" (1984).</li>
+            </ul>
+        </section>
+
+        <main>
+            <section class="input-section">
+                <h2>1. 上傳資料</h2>
+                <label for="fileInput">請上傳包含河道斷面測量資料的文字檔 (例如: Ke81.txt)。</label>
+                <input type="file" id="fileInput" accept=".txt" aria-labelledby="fileInputLabel">
+                <button id="exampleBtn">使用範例</button>
+                <pre id="fileContent" class="file-preview"></pre>
+            </section>
+
+            <section id="paramsSection" class="params-section" style="display: none;">
+                <h2>2. 調整參數並計算</h2>
+                <div id="paramsContainer"></div>
+                <button id="calculateBtn" disabled>計算尖峰流量</button>
+            </section>
+
+            <section class="output-section">
+                <h2>3. 計算結果</h2>
+                <div id="resultsSummary"></div>
+                <div id="resultsTableContainer"></div>
+                <button id="downloadBtn" style="display: none;">下載計算結果 (.txt)</button>
+            </section>
+
+            <section class="chart-section">
+                <h2>4. 斷面圖</h2>
+                <div class="chart-container">
+                    <canvas id="sectionChart"></canvas>
+                    <div id="measurementInfo" class="measurement-info">點擊斷面線以顯示座標</div>
+                </div>
+            </section>
+        </main>
+
+        <footer>
+            <p>&copy; 2025 by Jwlee</p>
+        </footer>
+    </div>
+
+    <!-- 引入 JavaScript 檔案 -->
+    <script src="slopeArea.js"></script>
+    <script src="app.js"></script>
+</body>
+</html>
